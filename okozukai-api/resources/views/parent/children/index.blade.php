@@ -39,7 +39,7 @@
         @if ($child->profile_image)
         <img
             class="child-card__avatar"
-            src="{{ str_starts_with($child->profile_image, 'http://') || str_starts_with($child->profile_image, 'https://') || str_starts_with($child->profile_image, '/') ? $child->profile_image : \Illuminate\Support\Facades\Storage::disk('public')->url($child->profile_image) }}"
+            src="{{ $child->profile_image ? asset('storage/'.$child->profile_image) : asset('images/default-profile.svg') }}"
             alt="{{ $child->name }}のプロフィール画像">
         {{-- プロフィール画像がなければ名前の最初の一文字目をプロフィール画像の代わりに使用する --}}
         @else
